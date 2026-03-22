@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+carousel_agent/output/*.png
+carousel_agent/output/*.jpg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

@@ -4,11 +4,7 @@ This file provides guidance for AI assistants (Claude, etc.) working in this rep
 
 ## Project Overview
 
-**Intentional Designer** is a new project repository. This document should be updated as the project takes shape with specific architecture decisions, conventions, and workflows.
-
-## Repository Status
-
-This repository is in its initial setup phase. No source code, dependencies, or configuration files have been added yet.
+**Intentional Designer** is a carousel-building agent for Studio OS. It researches topics using Claude, generates polished slide content, renders branded carousel images, and publishes them to social platforms (Instagram, LinkedIn).
 
 ## Guidelines for AI Assistants
 
@@ -44,8 +40,21 @@ This repository is in its initial setup phase. No source code, dependencies, or 
 
 ```
 Intentional-Designer/
-├── CLAUDE.md          # This file - AI assistant guidance
-└── (project files to be added)
+├── CLAUDE.md                    # AI assistant guidance
+├── pyproject.toml               # Python package config
+├── requirements.txt             # Dependencies
+├── config/
+│   └── default.yaml             # Brand & carousel settings
+├── carousel_agent/
+│   ├── __init__.py
+│   ├── agent.py                 # Orchestrator: research → render → publish
+│   ├── researcher.py            # Claude-powered topic research & refinement
+│   ├── renderer.py              # Pillow-based slide image generation
+│   ├── publisher.py             # Instagram & LinkedIn publishing
+│   ├── cli.py                   # Click CLI entry point
+│   ├── templates/               # Slide templates (extensible)
+│   └── output/                  # Generated carousel images
+└── tests/
 ```
 
 ## Development Setup
@@ -53,37 +62,38 @@ Intentional-Designer/
 <!-- Update this section when tooling is configured -->
 
 ```sh
-# Clone the repository
 git clone <repository-url>
 cd Intentional-Designer
+pip install -e .
 
-# Install dependencies (update when package manager is chosen)
-# npm install / pip install -r requirements.txt / etc.
+# Copy .env.example to .env and add your ANTHROPIC_API_KEY
+cp .env.example .env
 
-# Run tests (update when test framework is chosen)
-# npm test / pytest / etc.
-
-# Start development server (update when applicable)
-# npm run dev / python manage.py runserver / etc.
+# Build a carousel
+carousel build "Design Systems 101"
+carousel build "Client Onboarding" --tone bold --publish instagram
 ```
 
 ## Tech Stack
 
 <!-- Update this section when technology choices are made -->
 
-- **Language:** TBD
-- **Framework:** TBD
-- **Testing:** TBD
-- **CI/CD:** TBD
+- **Language:** Python 3.11+
+- **AI:** Anthropic Claude API (content research & refinement)
+- **Image Generation:** Pillow (slide rendering)
+- **CLI:** Click
+- **Config:** YAML + python-dotenv
+- **Publishing:** Instagram Graph API, LinkedIn UGC API
 
 ## Key Conventions
 
 <!-- Update this section as conventions are established -->
 
-- File naming: TBD
-- Code formatting: TBD
+- File naming: snake_case for Python modules
+- Code formatting: Follow PEP 8
 - Branch naming: `feature/`, `fix/`, `claude/` prefixes
-- PR process: TBD
+- Config: Brand/carousel settings in `config/default.yaml`
+- Secrets: Never commit `.env` — use `.env.example` as template
 
 ---
 

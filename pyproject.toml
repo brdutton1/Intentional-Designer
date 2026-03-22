@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "intentional-designer-carousel"
+version = "0.1.0"
+description = "Carousel agent for the Intentional Designer's Studio OS"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "Pillow>=10.0.0",
+    "requests>=2.31.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "click>=8.1.0",
+]
+
+[project.scripts]
+carousel = "carousel_agent.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["carousel_agent*"]

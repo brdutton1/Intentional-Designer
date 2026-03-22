@@ -1,0 +1,39 @@
+# Intentional Designer - Carousel Agent Configuration
+
+brand:
+  name: "Intentional Designer"
+  tagline: "Studio OS"
+  primary_color: "#1A1A2E"
+  secondary_color: "#E94560"
+  accent_color: "#0F3460"
+  background_color: "#F5F5F5"
+  font_title: "Arial-Bold"
+  font_body: "Arial"
+
+carousel:
+  # Slide dimensions (Instagram standard)
+  width: 1080
+  height: 1080
+  # Number of slides per carousel (min/max)
+  min_slides: 3
+  max_slides: 10
+  # Default padding in pixels
+  padding: 80
+  # Title font size
+  title_font_size: 56
+  # Body font size
+  body_font_size: 36
+  # CTA font size
+  cta_font_size: 28
+
+output:
+  directory: "carousel_agent/output"
+  format: "png"
+  quality: 95
+
+publishing:
+  # Supported platforms
+  platforms:
+    - instagram
+    - linkedin
+  # Requires API credentials in .env
