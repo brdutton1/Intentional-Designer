@@ -5,16 +5,77 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    /* ----------------------------------------------------------------
+     * The Intentional Designer -shadcn CSS variables mapped to TID
+     * brand tokens. Values are HSL triplets (space-separated) used via
+     * hsl(var(--token)) in tailwind.config.js.
+     *
+     * Canonical hex (for reference):
+     *   charcoal   #2C2825   background for dark surfaces, primary
+     *   linen      #F5F0E8   default page background (replaces white)
+     *   deepLinen  #FAF7F2   card / muted surface
+     *   roseGold   #C4956A   primary accent, focus ring
+     *   stone      #6B6560   secondary text
+     *   terracotta #A0522D   destructive
+     * ---------------------------------------------------------------- */
+
+    /* Page surface -linen, never white */
+    --background: 36 39% 94%;
+    --foreground: 26 9% 16%;
+
+    /* Cards & popovers sit on deepLinen */
+    --card: 39 44% 97%;
+    --card-foreground: 26 9% 16%;
+    --popover: 36 39% 94%;
+    --popover-foreground: 26 9% 16%;
+
+    /* Primary -charcoal (filled buttons on light backgrounds) */
+    --primary: 26 9% 16%;
+    --primary-foreground: 36 39% 94%;
+
+    /* Secondary -stone */
+    --secondary: 27 5% 40%;
+    --secondary-foreground: 36 39% 94%;
+
+    /* Muted -deepLinen surface with stone text */
+    --muted: 39 44% 97%;
+    --muted-foreground: 27 5% 40%;
+
+    /* Accent -ROSE GOLD. Replaces shadcn's default blue globally. */
+    --accent: 28 43% 59%;
+    --accent-foreground: 26 9% 16%;
+
+    /* Destructive -terracotta */
+    --destructive: 19 56% 40%;
+    --destructive-foreground: 36 39% 94%;
+
+    /* Borders & inputs -warm light gray */
+    --border: 26 10% 85%;
+    --input: 26 10% 85%;
+
+    /* Focus ring -ROSE GOLD */
+    --ring: 28 43% 59%;
+
+    /* Sharp edges only: all shadcn radius tokens collapse to zero. */
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
   html {
     background-color: #F5F0E8;
     color: #2C2825;
   }
 
   body {
+    @apply bg-background text-foreground;
     font-family: 'Jost', system-ui, sans-serif;
     font-weight: 300;
-    background-color: #F5F0E8;
-    color: #2C2825;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
