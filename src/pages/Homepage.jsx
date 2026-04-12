@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Player } from '@remotion/player'
 import CornerFrame from '@/components/brand/CornerFrame'
-import HeroSequence from '@/components/remotion/HeroSequence'
 
 /* ------------------------------------------------------------------
  * Motion presets
@@ -127,20 +125,35 @@ export default function Homepage() {
               <div className="h-px w-20 bg-roseGold mx-auto mt-5" />
             </motion.div>
 
-            {/* H1 + Subhead via Remotion Player */}
-            <div className="mt-10">
-              <Player
-                component={HeroSequence}
-                compositionWidth={900}
-                compositionHeight={500}
-                durationInFrames={180}
-                fps={60}
-                autoPlay
-                loop={false}
-                controls={false}
-                style={{ width: '100%', height: 'auto' }}
-              />
-            </div>
+            {/* H1 */}
+            <motion.h1
+              variants={heroContainer}
+              initial="hidden"
+              animate="visible"
+              className="font-display font-light text-linen text-[48px] md:text-[72px] leading-[1.05] tracking-tight mt-10"
+            >
+              <motion.span variants={heroLine} className="block">
+                Design with purpose.
+              </motion.span>
+              <motion.span variants={heroLine} className="block">
+                Lead with clarity.
+              </motion.span>
+              <motion.span variants={heroLine} className="block">
+                Build what matters.
+              </motion.span>
+            </motion.h1>
+
+            {/* Subhead */}
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 1.25, ease }}
+              className="font-body font-light text-stone text-[18px] leading-[1.7] mt-10 max-w-[680px] mx-auto"
+            >
+              You didn&apos;t become a designer to spend your days managing
+              chaos. The Intentional Designer is the thread back to why you
+              started, and the system that keeps you there.
+            </motion.p>
 
             {/* CTAs */}
             <motion.div
