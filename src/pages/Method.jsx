@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { Player } from '@remotion/player'
+import PillarReveal from '@/components/remotion/PillarReveal'
 
 /* ------------------------------------------------------------------
  * Motion presets (same vocabulary as Homepage).
@@ -170,35 +172,24 @@ export default function Method() {
           style={{ backgroundColor: i % 2 === 0 ? '#0D0D0D' : '#1A1A1A' }}
         >
           <div className="max-w-[960px] mx-auto">
-            <div className="relative pt-12 md:pt-16">
-              {/* Watermark number, sits behind the heading */}
-              <span
-                aria-hidden="true"
-                className="absolute top-0 left-0 font-display font-light text-[90px] md:text-[120px] leading-none text-stone pointer-events-none select-none"
-                style={{ opacity: 0.15 }}
-              >
-                {pillar.number}
-              </span>
-
-              {/* Foreground content */}
-              <div className="relative z-10">
-                <h2 className="font-display font-medium text-linen text-[34px] md:text-[42px] leading-[1.1] mb-6">
-                  {pillar.name}
-                </h2>
-
-                <p className="font-body font-light italic text-stone text-[18px] leading-[1.55] mb-8 max-w-[640px]">
-                  {pillar.tension}
-                </p>
-
-                <p className="font-body font-light text-stone text-[16px] leading-[1.8] mb-10 max-w-[640px]">
-                  {pillar.teaching}
-                </p>
-
-                <blockquote className="border-l-2 border-roseGold pl-6 md:pl-8 font-display font-light italic text-linen text-[22px] leading-[1.5] max-w-[640px]">
-                  {pillar.principle}
-                </blockquote>
-              </div>
-            </div>
+            <Player
+              component={PillarReveal}
+              inputProps={{
+                number: pillar.number,
+                name: pillar.name,
+                tension: pillar.tension,
+                teaching: pillar.teaching,
+                keyPrinciple: pillar.principle,
+              }}
+              compositionWidth={960}
+              compositionHeight={520}
+              durationInFrames={150}
+              fps={60}
+              autoPlay
+              loop={false}
+              controls={false}
+              style={{ width: '100%', height: 'auto' }}
+            />
           </div>
         </motion.section>
       ))}
