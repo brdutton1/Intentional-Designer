@@ -9,6 +9,7 @@ import {
   SelectContent,
   SelectItem,
 } from '@/components/ui/select'
+import VideoPlayer from '@/components/remotion/VideoPlayer'
 
 /* ------------------------------------------------------------------
  * Motion presets (same vocabulary as Homepage / Method)
@@ -138,8 +139,10 @@ export default function InnerCircle() {
        * Charcoal. Label, H1 fades up on load, italic Cormorant subhead.
        * No CTA. The whole page is the CTA.
        * ============================================================== */}
-      <section className="dark-surface dark-surface-hero bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-10">
-        <div className="max-w-[900px] mx-auto">
+      <section className="dark-surface dark-surface-hero relative overflow-hidden bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-10">
+        <VideoPlayer src="/video/family-home.mp4" overlayOpacity={0.74} />
+
+        <div className="max-w-[900px] mx-auto relative" style={{ zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -179,10 +182,12 @@ export default function InnerCircle() {
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="bg-linen py-20 md:py-24 px-6 md:px-10"
+        className="relative overflow-hidden bg-charcoal py-20 md:py-24 px-6 md:px-10"
       >
-        <div className="max-w-[680px] mx-auto">
-          <h2 className="font-display font-medium text-charcoal text-[34px] md:text-[42px] leading-[1.1] mb-10 md:mb-14">
+        <VideoPlayer src="/video/couple-home.mp4" overlayOpacity={0.82} />
+
+        <div className="max-w-[680px] mx-auto relative" style={{ zIndex: 1 }}>
+          <h2 className="font-display font-medium text-linen text-[34px] md:text-[42px] leading-[1.1] mb-10 md:mb-14">
             Who this is for.
           </h2>
           <div className="space-y-8 font-body font-light text-stone text-[18px] leading-[1.9]">

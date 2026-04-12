@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import CornerFrame from '@/components/brand/CornerFrame'
+import VideoPlayer from '@/components/remotion/VideoPlayer'
 
 /* ------------------------------------------------------------------
  * Motion presets
@@ -85,9 +86,11 @@ export default function Homepage() {
     <>
       {/* ==============================================================
        * SECTION 1 - HERO
-       * Full viewport. Corner brackets, TID watermark, diagonal accent.
+       * Video background: hero.mp4. Corner brackets, TID watermark.
        * ============================================================== */}
-      <section className="dark-surface dark-surface-hero min-h-screen bg-charcoal flex items-center justify-center px-6 md:px-10 -mt-20 pt-20 overflow-visible relative">
+      <section className="dark-surface dark-surface-hero min-h-screen bg-charcoal flex items-center justify-center px-6 md:px-10 -mt-20 pt-20 overflow-hidden relative">
+        <VideoPlayer src="/video/hero.mp4" overlayOpacity={0.72} />
+
         {/* TID watermark behind everything */}
         <div
           aria-hidden="true"
@@ -197,13 +200,15 @@ export default function Homepage() {
 
       {/* ==============================================================
        * SECTION 2 - PROBLEM STATEMENT
-       * Asymmetric two-column. Upgraded vertical rule with diamond mark.
+       * Video background: drafting.mp4. Text adapts to dark background.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="bg-linen py-20 md:py-[80px]"
+        className="relative overflow-hidden bg-charcoal py-20 md:py-[80px]"
       >
-        <div className="max-w-[1100px] mx-auto px-6 md:px-10 grid md:grid-cols-[2fr_3fr] gap-12 md:gap-20 relative">
+        <VideoPlayer src="/video/drafting.mp4" overlayOpacity={0.80} />
+
+        <div className="max-w-[1100px] mx-auto px-6 md:px-10 grid md:grid-cols-[2fr_3fr] gap-12 md:gap-20 relative" style={{ zIndex: 1 }}>
           {/* Desktop vertical rule with diamond midpoint */}
           <div
             aria-hidden="true"
@@ -215,7 +220,7 @@ export default function Homepage() {
           </div>
 
           <div>
-            <h2 className="font-display font-medium text-charcoal text-[40px] md:text-[48px] leading-[1.1]">
+            <h2 className="font-display font-medium text-linen text-[40px] md:text-[48px] leading-[1.1]">
               You haven&apos;t peaked. You&apos;ve lost the thread.
             </h2>
           </div>
@@ -247,10 +252,12 @@ export default function Homepage() {
 
       {/* ==============================================================
        * SECTION 3 - SIX PILLARS OVERVIEW
-       * Staggered cards with bold watermark numbers. Alternating borders.
+       * Video background: designer-client.mp4 behind pillar grid.
        * ============================================================== */}
-      <section className="dark-surface bg-charcoal py-24 md:py-28">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10">
+      <section className="dark-surface relative overflow-hidden bg-charcoal py-24 md:py-28">
+        <VideoPlayer src="/video/designer-client.mp4" overlayOpacity={0.85} />
+
+        <div className="max-w-[1200px] mx-auto px-6 md:px-10 relative" style={{ zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -332,7 +339,7 @@ export default function Homepage() {
 
       {/* ==============================================================
        * SECTION 4 - CREDIBILITY BAR
-       * No changes. Breathing room between heavy dark sections.
+       * No video. Breathing room between heavy sections.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
@@ -355,13 +362,15 @@ export default function Homepage() {
 
       {/* ==============================================================
        * SECTION 5 - BRAND STATEMENT
-       * Corner brackets framing the quote. Larger display type.
+       * Video background: construction.mp4 behind the pull quote.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="dark-surface bg-charcoal py-24 md:py-28"
+        className="dark-surface relative overflow-hidden bg-charcoal py-24 md:py-28"
       >
-        <div className="max-w-[760px] mx-auto px-6 md:px-10">
+        <VideoPlayer src="/video/construction.mp4" overlayOpacity={0.78} />
+
+        <div className="max-w-[760px] mx-auto px-6 md:px-10 relative" style={{ zIndex: 1 }}>
           <CornerFrame
             size={50}
             inset={-12}
@@ -391,19 +400,21 @@ export default function Homepage() {
 
       {/* ==============================================================
        * SECTION 6 - INNER CIRCLE CTA
-       * Offset card, accent line above Investment, larger price.
+       * Video background: couple-home.mp4 behind the CTA.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="bg-linen py-24 md:py-28"
+        className="relative overflow-hidden bg-charcoal py-24 md:py-28"
       >
-        <div className="max-w-[960px] mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+        <VideoPlayer src="/video/couple-home.mp4" overlayOpacity={0.80} />
+
+        <div className="max-w-[960px] mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-12 md:gap-16 items-start relative" style={{ zIndex: 1 }}>
           {/* Left: copy */}
           <div className="md:pt-4">
             <div className="font-body font-normal text-[11px] tracking-[0.25em] uppercase text-roseGold mb-5">
               The Inner Circle&trade;
             </div>
-            <h2 className="font-display font-medium text-charcoal text-[30px] md:text-[38px] leading-[1.15] mb-7">
+            <h2 className="font-display font-medium text-linen text-[30px] md:text-[38px] leading-[1.15] mb-7">
               Direct mentorship. Real frameworks. Six months minimum.
             </h2>
             <p className="font-body font-light text-stone text-[16px] leading-[1.75]">

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Player } from '@remotion/player'
 import PillarReveal from '@/components/remotion/PillarReveal'
+import VideoPlayer from '@/components/remotion/VideoPlayer'
 
 /* ------------------------------------------------------------------
  * Motion presets (same vocabulary as Homepage).
@@ -17,7 +18,7 @@ const sectionFadeIn = {
 }
 
 /* ------------------------------------------------------------------
- * Six pillar data. All copy verbatim from Chunk 3 spec.
+ * Six pillar data + video assignments per pillar.
  * ------------------------------------------------------------------ */
 const pillars = [
   {
@@ -27,6 +28,7 @@ const pillars = [
     teaching:
       "The Red Truck is never the same truck twice. Bryan's red truck and the client's red truck look nothing alike. Vision alignment is not assumed. It is actively created through structured intake, question sequences, and visual reference alignment. The first job is alignment, not execution.",
     principle: 'The Red Truck is never the same truck twice.',
+    video: '/video/designer-client.mp4',
   },
   {
     number: '02',
@@ -36,6 +38,7 @@ const pillars = [
     teaching:
       'Clients communicate in outcomes, not processes. They have assumptions about timeline, budget behavior, designer availability, revision rounds, and contractor coordination that they never say out loud. The work is to surface those expectations before the contract is signed, not after the first dispute.',
     principle: 'What clients do not say matters more than what they do.',
+    video: '/video/detail.mp4',
   },
   {
     number: '03',
@@ -45,6 +48,7 @@ const pillars = [
     teaching:
       'The designer must lead. Not manage. Not respond. Lead. Communication leadership means setting the cadence, owning the agenda, and delivering updates before clients ask for them. If your clients are emailing you to find out what is happening, you have already lost the lead.',
     principle: 'Communication is a design deliverable.',
+    video: '/video/designer-client.mp4',
   },
   {
     number: '04',
@@ -53,6 +57,7 @@ const pillars = [
     teaching:
       'Every design decision must integrate four factors simultaneously: function (how the space is actually used), longevity (how it holds up in 10 years), budget reality (what it actually costs to build), and human lifestyle (the specific people who live there). Beautiful is not enough. Beautiful and buildable and livable and affordable is the standard.',
     principle: 'Designers shape lives, not just buildings.',
+    video: '/video/detail.mp4',
   },
   {
     number: '05',
@@ -62,6 +67,7 @@ const pillars = [
     teaching:
       'Collaborative Authority is the balance between leading and listening. You are the expert in the room. That authority was earned over years of hard work and you do not apologize for it. But authority without collaboration is arrogance. You hold your ground on what matters, you concede when the client is right, and you always know the difference. That is not a personality trait. It is a skill you build.',
     principle: 'The difference between being liked and being trusted.',
+    video: '/video/construction.mp4',
   },
   {
     number: '06',
@@ -72,6 +78,7 @@ const pillars = [
       'Every project is a seed. The way you handle a difficult client, the detail you did not cut corners on, the conversation you had with integrity when it would have been easier to stay quiet, those things compound. Long-term thinking is not about ignoring the immediate. It is about making decisions today that your future self and your future firm will thank you for.',
     principle:
       'The designer who thinks long is the designer who builds something that lasts.',
+    video: '/video/couple-home.mp4',
   },
 ]
 
@@ -80,10 +87,12 @@ export default function Method() {
     <>
       {/* ==============================================================
        * SECTION 1 - HERO
-       * Charcoal background. Label, H1 fading up, italic subhead, body.
+       * Video background: drafting.mp4
        * ============================================================== */}
-      <section className="dark-surface dark-surface-hero bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-10">
-        <div className="max-w-[900px] mx-auto">
+      <section className="dark-surface dark-surface-hero relative overflow-hidden bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-10">
+        <VideoPlayer src="/video/drafting.mp4" overlayOpacity={0.75} />
+
+        <div className="max-w-[900px] mx-auto relative" style={{ zIndex: 1 }}>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -129,7 +138,7 @@ export default function Method() {
 
       {/* ==============================================================
        * SECTION 2 - ORIGIN
-       * Linen. Two-column (label + H2 left, body right).
+       * Linen. No video. Two-column.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
@@ -160,18 +169,18 @@ export default function Method() {
 
       {/* ==============================================================
        * SECTION 3 - SIX PILLARS, FULL DETAIL
-       * Each pillar is its own full-width section. Alternating dark
-       * backgrounds. Watermark number behind the heading. Fade-in on
-       * scroll entry.
+       * Each pillar has its own video background cycling through clips.
        * ============================================================== */}
       {pillars.map((pillar, i) => (
         <motion.section
           key={pillar.number}
           {...sectionFadeIn}
-          className="dark-surface px-6 md:px-10 py-[100px]"
+          className="dark-surface relative overflow-hidden px-6 md:px-10 py-[100px]"
           style={{ backgroundColor: i % 2 === 0 ? '#0D0D0D' : '#1A1A1A' }}
         >
-          <div className="max-w-[960px] mx-auto">
+          <VideoPlayer src={pillar.video} overlayOpacity={0.82} />
+
+          <div className="max-w-[960px] mx-auto relative" style={{ zIndex: 1 }}>
             <Player
               component={PillarReveal}
               inputProps={{
@@ -196,7 +205,7 @@ export default function Method() {
 
       {/* ==============================================================
        * SECTION 4 - SIGNATURE PRINCIPLE
-       * Linen. Centered pull quote + attribution.
+       * Linen. No video. Centered pull quote.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
@@ -214,7 +223,7 @@ export default function Method() {
 
       {/* ==============================================================
        * SECTION 5 - PAGE CTA
-       * Charcoal. Centered headline, body, button to /inner-circle.
+       * Charcoal. No video. Centered.
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
