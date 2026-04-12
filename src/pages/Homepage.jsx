@@ -88,7 +88,7 @@ export default function Homepage() {
        * SECTION 1 - HERO
        * Full viewport height. Charcoal background. Centered content.
        * ============================================================== */}
-      <section className="dark-surface min-h-screen bg-charcoal flex items-center justify-center px-6 md:px-10 -mt-20 pt-20">
+      <section className="dark-surface dark-surface-hero min-h-screen bg-charcoal flex items-center justify-center px-6 md:px-10 -mt-20 pt-20">
         <div className="w-full max-w-[900px] mx-auto text-center">
           {/* Eyebrow */}
           <motion.div

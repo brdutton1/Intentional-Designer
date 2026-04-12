@@ -80,7 +80,7 @@ export default function Method() {
        * SECTION 1 - HERO
        * Charcoal background. Label, H1 fading up, italic subhead, body.
        * ============================================================== */}
-      <section className="dark-surface bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-10">
+      <section className="dark-surface dark-surface-hero bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-28 px-6 md:px-10">
         <div className="max-w-[900px] mx-auto">
           <motion.div
             initial={{ opacity: 0 }}

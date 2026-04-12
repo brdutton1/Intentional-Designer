@@ -89,18 +89,23 @@
 /* -----------------------------------------------------------------
  * .dark-surface
  *
- * Three-layer background treatment for every charcoal / dark section.
- * Adds visual depth without photos, heavy gradients, or stock art.
+ * Multi-layer background treatment for every charcoal / dark section.
+ * Tells a visual story of architecture, drafting, and intentional
+ * structure without photos, stock art, or heavy gradients.
  *
- * Layer 1: Brand-kit rose-gold gradient (top-left warmth, from the
- *          brand kit header, 135deg, rgba(196,149,106,0.08))
- * Layer 2: Centered radial glow (rose-gold focal point behind
- *          content, ~6% opacity, fades to transparent)
- * Layer 3: Film-grain noise (inline SVG feTurbulence, 4% opacity,
- *          adds organic texture so charcoal feels like real material)
+ * BASE LAYERS (all dark sections):
+ *   1. Brand-kit rose-gold gradient  (top-left warmth, 8% opacity)
+ *   2. Centered radial glow          (focal point, 6% opacity)
+ *   3. Architectural blueprint grid   (80px spacing, 3% opacity)
+ *   4. Film-grain noise              (organic texture, 4% opacity)
  *
- * Usage: add className="dark-surface" alongside bg-charcoal or the
- * inline bg styles on any dark section.
+ * HERO MODIFIER (.dark-surface-hero):
+ *   5. Radial perspective lines       (vanishing point from center)
+ *   6. Foundation horizon line        (single line at ~65% height)
+ *
+ * Usage:
+ *   Regular sections: className="dark-surface bg-charcoal ..."
+ *   Hero sections:    className="dark-surface dark-surface-hero bg-charcoal ..."
  * ----------------------------------------------------------------- */
 @layer components {
   .dark-surface {
@@ -117,14 +122,30 @@
     z-index: 0;
   }
 
-  /* Layer 1 (gradient) + Layer 2 (radial glow) combined */
+  /* Layers 1-3: gradient + glow + architectural grid */
   .dark-surface::before {
     background:
+      /* Layer 3: Blueprint grid (thin rose-gold lines, like a
+         drafting table surface seen from above) */
+      repeating-linear-gradient(
+        0deg,
+        rgba(196, 149, 106, 0.03) 0px,
+        transparent 1px,
+        transparent 80px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(196, 149, 106, 0.03) 0px,
+        transparent 1px,
+        transparent 80px
+      ),
+      /* Layer 1: Brand-kit rose-gold gradient */
       linear-gradient(
         135deg,
         rgba(196, 149, 106, 0.08) 0%,
         transparent 60%
       ),
+      /* Layer 2: Centered radial glow */
       radial-gradient(
         ellipse 60% 50% at 50% 40%,
         rgba(196, 149, 106, 0.06) 0%,
@@ -132,12 +153,66 @@
       );
   }
 
-  /* Layer 3: noise texture via inline SVG */
+  /* Layer 4: noise texture via inline SVG */
   .dark-surface::after {
     opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 300px 300px;
+  }
+
+  /* HERO MODIFIER: adds perspective lines + foundation horizon.
+     These fire on sections with BOTH classes. The ::before is
+     overridden to include layers 5 and 6 on top of 1-3. */
+  .dark-surface-hero::before {
+    background:
+      /* Layer 5: Radial perspective lines emanating from center.
+         Evokes a vanishing point, architectural line of sight,
+         "direction in the fog." */
+      repeating-conic-gradient(
+        from 0deg at 50% 55%,
+        transparent 0deg,
+        rgba(196, 149, 106, 0.025) 0.3deg,
+        transparent 0.6deg,
+        transparent 14.4deg,
+        rgba(196, 149, 106, 0.025) 14.7deg,
+        transparent 15deg
+      ),
+      /* Layer 6: Foundation horizon line at ~65% height.
+         A single thin band suggesting a foundation, a ground
+         plane, "build what matters." */
+      linear-gradient(
+        to bottom,
+        transparent 63%,
+        rgba(196, 149, 106, 0.05) 64%,
+        rgba(196, 149, 106, 0.05) 65%,
+        transparent 66%
+      ),
+      /* Layer 3: Blueprint grid */
+      repeating-linear-gradient(
+        0deg,
+        rgba(196, 149, 106, 0.03) 0px,
+        transparent 1px,
+        transparent 80px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(196, 149, 106, 0.03) 0px,
+        transparent 1px,
+        transparent 80px
+      ),
+      /* Layer 1: Brand-kit gradient */
+      linear-gradient(
+        135deg,
+        rgba(196, 149, 106, 0.08) 0%,
+        transparent 60%
+      ),
+      /* Layer 2: Radial glow */
+      radial-gradient(
+        ellipse 60% 50% at 50% 40%,
+        rgba(196, 149, 106, 0.06) 0%,
+        transparent 70%
+      );
   }
 
   /* Ensure content sits above the pseudo-element layers */

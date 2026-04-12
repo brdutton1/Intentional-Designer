@@ -138,7 +138,7 @@ export default function InnerCircle() {
        * Charcoal. Label, H1 fades up on load, italic Cormorant subhead.
        * No CTA. The whole page is the CTA.
        * ============================================================== */}
-      <section className="dark-surface bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-10">
+      <section className="dark-surface dark-surface-hero bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-10">
         <div className="max-w-[900px] mx-auto">
           <motion.div
             initial={{ opacity: 0 }}
