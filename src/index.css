@@ -125,37 +125,36 @@
   /* Layers 1-3: gradient + glow + architectural grid */
   .dark-surface::before {
     background:
-      /* Layer 3: Blueprint grid (thin rose-gold lines, like a
-         drafting table surface seen from above) */
+      /* Layer 3: Blueprint grid */
       repeating-linear-gradient(
         0deg,
-        rgba(196, 149, 106, 0.03) 0px,
+        rgba(196, 149, 106, 0.05) 0px,
         transparent 1px,
         transparent 80px
       ),
       repeating-linear-gradient(
         90deg,
-        rgba(196, 149, 106, 0.03) 0px,
+        rgba(196, 149, 106, 0.05) 0px,
         transparent 1px,
         transparent 80px
       ),
       /* Layer 1: Brand-kit rose-gold gradient */
       linear-gradient(
         135deg,
-        rgba(196, 149, 106, 0.08) 0%,
+        rgba(196, 149, 106, 0.10) 0%,
         transparent 60%
       ),
       /* Layer 2: Centered radial glow */
       radial-gradient(
         ellipse 60% 50% at 50% 40%,
-        rgba(196, 149, 106, 0.06) 0%,
+        rgba(196, 149, 106, 0.09) 0%,
         transparent 70%
       );
   }
 
   /* Layer 4: noise texture via inline SVG */
   .dark-surface::after {
-    opacity: 0.04;
+    opacity: 0.06;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 300px 300px;
@@ -172,10 +171,10 @@
       repeating-conic-gradient(
         from 0deg at 50% 55%,
         transparent 0deg,
-        rgba(196, 149, 106, 0.025) 0.3deg,
+        rgba(196, 149, 106, 0.045) 0.3deg,
         transparent 0.6deg,
         transparent 14.4deg,
-        rgba(196, 149, 106, 0.025) 14.7deg,
+        rgba(196, 149, 106, 0.045) 14.7deg,
         transparent 15deg
       ),
       /* Layer 6: Foundation horizon line at ~65% height.
@@ -184,33 +183,33 @@
       linear-gradient(
         to bottom,
         transparent 63%,
-        rgba(196, 149, 106, 0.05) 64%,
-        rgba(196, 149, 106, 0.05) 65%,
+        rgba(196, 149, 106, 0.07) 64%,
+        rgba(196, 149, 106, 0.07) 65%,
         transparent 66%
       ),
       /* Layer 3: Blueprint grid */
       repeating-linear-gradient(
         0deg,
-        rgba(196, 149, 106, 0.03) 0px,
+        rgba(196, 149, 106, 0.05) 0px,
         transparent 1px,
         transparent 80px
       ),
       repeating-linear-gradient(
         90deg,
-        rgba(196, 149, 106, 0.03) 0px,
+        rgba(196, 149, 106, 0.05) 0px,
         transparent 1px,
         transparent 80px
       ),
       /* Layer 1: Brand-kit gradient */
       linear-gradient(
         135deg,
-        rgba(196, 149, 106, 0.08) 0%,
+        rgba(196, 149, 106, 0.10) 0%,
         transparent 60%
       ),
       /* Layer 2: Radial glow */
       radial-gradient(
         ellipse 60% 50% at 50% 40%,
-        rgba(196, 149, 106, 0.06) 0%,
+        rgba(196, 149, 106, 0.09) 0%,
         transparent 70%
       );
   }
