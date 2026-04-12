@@ -88,7 +88,7 @@ export default function Homepage() {
        * SECTION 1 - HERO
        * Full viewport height. Charcoal background. Centered content.
        * ============================================================== */}
-      <section className="min-h-screen bg-charcoal flex items-center justify-center px-6 md:px-10 -mt-20 pt-20">
+      <section className="dark-surface min-h-screen bg-charcoal flex items-center justify-center px-6 md:px-10 -mt-20 pt-20">
         <div className="w-full max-w-[900px] mx-auto text-center">
           {/* Eyebrow */}
           <motion.div
@@ -195,7 +195,7 @@ export default function Homepage() {
        * SECTION 3 - SIX PILLARS OVERVIEW
        * Charcoal background. Section label + H2, then 3/2/1 card grid.
        * ============================================================== */}
-      <section className="bg-charcoal py-24 md:py-28">
+      <section className="dark-surface bg-charcoal py-24 md:py-28">
         <div className="max-w-[1200px] mx-auto px-6 md:px-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -285,7 +285,7 @@ export default function Homepage() {
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="bg-charcoal py-24 md:py-28"
+        className="dark-surface bg-charcoal py-24 md:py-28"
       >
         <div className="max-w-[760px] mx-auto px-6 md:px-10">
           <blockquote className="font-display font-light italic text-linen text-[22px] md:text-[26px] leading-[1.6] border-l-2 border-roseGold pl-8">

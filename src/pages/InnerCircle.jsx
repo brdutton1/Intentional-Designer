@@ -138,7 +138,7 @@ export default function InnerCircle() {
        * Charcoal. Label, H1 fades up on load, italic Cormorant subhead.
        * No CTA. The whole page is the CTA.
        * ============================================================== */}
-      <section className="bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-10">
+      <section className="dark-surface bg-charcoal -mt-20 pt-32 md:pt-40 pb-20 md:pb-24 px-6 md:px-10">
         <div className="max-w-[900px] mx-auto">
           <motion.div
             initial={{ opacity: 0 }}
@@ -219,7 +219,7 @@ export default function InnerCircle() {
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="bg-charcoal py-20 md:py-24 px-6 md:px-10"
+        className="dark-surface bg-charcoal py-20 md:py-24 px-6 md:px-10"
       >
         <div className="max-w-[960px] mx-auto">
           <h2 className="font-display font-medium text-linen text-[30px] md:text-[36px] leading-[1.15] mb-12 md:mb-14">
@@ -249,7 +249,7 @@ export default function InnerCircle() {
       <motion.section
         {...sectionFadeIn}
         id="apply-form"
-        className="bg-[#1A1A1A] py-20 md:py-24 px-6 md:px-10 scroll-mt-20"
+        className="dark-surface bg-[#1A1A1A] py-20 md:py-24 px-6 md:px-10 scroll-mt-20"
       >
         <div className="max-w-[680px] mx-auto">
           <h2 className="font-display font-medium text-linen text-[34px] md:text-[42px] leading-[1.15] mb-10 md:mb-14">
@@ -438,7 +438,7 @@ export default function InnerCircle() {
        * ============================================================== */}
       <motion.section
         {...sectionFadeIn}
-        className="bg-charcoal py-24 md:py-28 px-6 md:px-10"
+        className="dark-surface bg-charcoal py-24 md:py-28 px-6 md:px-10"
       >
         <div className="max-w-[600px] mx-auto text-center">
           <p className="font-display font-light italic text-stone text-[22px] leading-[1.6]">

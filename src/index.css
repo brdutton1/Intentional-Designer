@@ -85,3 +85,64 @@
     font-weight: 500;
   }
 }
+
+/* -----------------------------------------------------------------
+ * .dark-surface
+ *
+ * Three-layer background treatment for every charcoal / dark section.
+ * Adds visual depth without photos, heavy gradients, or stock art.
+ *
+ * Layer 1: Brand-kit rose-gold gradient (top-left warmth, from the
+ *          brand kit header, 135deg, rgba(196,149,106,0.08))
+ * Layer 2: Centered radial glow (rose-gold focal point behind
+ *          content, ~6% opacity, fades to transparent)
+ * Layer 3: Film-grain noise (inline SVG feTurbulence, 4% opacity,
+ *          adds organic texture so charcoal feels like real material)
+ *
+ * Usage: add className="dark-surface" alongside bg-charcoal or the
+ * inline bg styles on any dark section.
+ * ----------------------------------------------------------------- */
+@layer components {
+  .dark-surface {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .dark-surface::before,
+  .dark-surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Layer 1 (gradient) + Layer 2 (radial glow) combined */
+  .dark-surface::before {
+    background:
+      linear-gradient(
+        135deg,
+        rgba(196, 149, 106, 0.08) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 50% at 50% 40%,
+        rgba(196, 149, 106, 0.06) 0%,
+        transparent 70%
+      );
+  }
+
+  /* Layer 3: noise texture via inline SVG */
+  .dark-surface::after {
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 300px 300px;
+  }
+
+  /* Ensure content sits above the pseudo-element layers */
+  .dark-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+}
